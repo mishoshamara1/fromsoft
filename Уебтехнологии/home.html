@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Начало</title>
+  <link rel="stylesheet" href="mstyle.css">
+  <style>
+    /* Layout reset */
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden; /* added */
+      width: 100%;
+    }
+
+    /* Make the hero section span the full viewport width (edge-to-edge) */
+    .hero-section {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      width: 100vw;                 /* use viewport width */
+      position: relative;           /* allow centering trick */
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      overflow: hidden;
+    }
+
+    /* Each box-row becomes an equal-width column that fills the height */
+    .box-row {
+      flex: 3 1 0;
+      min-width: 0;           /* prevent overflow on narrow screens */
+      display: flex;
+      align-items: stretch;
+      height: 100%; /* fill hero height */
+      width: 100%;
+    }
+
+    /* Container inside each column stacks content vertically and centers it */
+    .box-container { display: flex; flex-direction: column; justify-content: stretch; align-items: stretch; width:100%; padding:0; box-sizing:border-box; height:100%; }
+
+    /* Make the content-box fill the column */
+    .content-box { position: relative; width:100%; flex:1 1 0; display:block; height:100%; }
+
+    /* Background link that uses the image as the box background */
+    .content-box .bg-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      outline: none;
+    }
+
+    /* Dark dim overlay by default */
+    .content-box .bg-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      transition: background 250ms ease, opacity 250ms ease;
+      pointer-events: none;
+    }
+
+    /* Text overlay (title + description) hidden by default */
+    .content-box .overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 250ms ease, transform 250ms ease;
+      padding: 1rem;
+      max-width: 90%;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.25);
+      border-radius: 6px;
+    }
+
+    /* On hover/focus: remove dim and show overlay */
+    .content-box:hover .bg-link::before,
+    .content-box:focus-within .bg-link::before {
+      background: rgba(0,0,0,0.5);
+    }
+    .content-box:hover .overlay,
+    .content-box:focus-within .overlay {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(-4px);
+    }
+
+    /* Blur other images when hovering over one */
+    .hero-section:has(.content-box:hover) .content-box:not(:hover) .bg-link {
+      filter: blur(5px);
+      transition: filter 250ms ease;
+    }
+    .hero-section:has(.content-box:focus-within) .content-box:not(:focus-within) .bg-link {
+      filter: blur(5px);
+      transition: filter 250ms ease;
+    }
+
+    /* Accessibility: keyboard focus visible */
+    .content-box .bg-link:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
+
+    /* Optional: give each column a subtle background distinction */
+    .box-row:nth-child(odd) { background: #111; }
+    .box-row:nth-child(even) { background: #222; }
+
+    /* Make layout wrap on very small screens: stacked columns */
+    @media (max-width: 800px) {
+      .hero-section { flex-direction: column; height: auto; }
+      .box-row { height: auto; }
+      .content-box .overlay { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="home.html"><img src="page_1_thumb_large (1).png" alt="FromSoftware Logo" class="logo-img"></a>
+      <nav class="nav-buttons" aria-label="Main navigation">
+        <a href="home.html" class="nav-btn">Начало</a>
+        <a href="about.html" class="nav-btn">За нас</a>
+        <a href="contact.html" class="nav-btn">Контакт</a>
+      </nav>
+    </div>
+  </header>
+  <main class="no-scroll">
+    <section class="hero-section">
+      <div class="box-row">
+        <div class="box-container">
+          <div class="content-box box-1">
+            <a class="bg-link" href="Elden_ring.html"  style="background-image:url('elden_ring.png')" aria-label="Elden Ring — Learn more">
+              <div class="overlay">
+                <h2>Elden Ring</h2>
+                <p>Издигнете се, Изпепелени, и позволете на благодатта да ви ръководи в това огромно пътешествие в отворен свят, изпълнено със сложни врагове и дъхозамиращи пейзажи.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-row reverse">
+        <div class="box-container">
+          <div class="content-box box-2">
+            <a class="bg-link" href="Dark_souls_3.html" style="background-image:url('Dark_souls_3_logo.png')" aria-label="Dark Souls 3 — Learn more">
+              <div class="overlay">
+                <h2>Dark Souls 3</h2>
+                <p>Преживейте тъмния фентъзи свят, където всеки враг е грозен противник. Овладейте изкуството на боя и разкрийте мистериите на това проклето царство.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-row">
+        <div class="box-container">
+          <div class="content-box box-3">
+            <a class="bg-link" href="Sekiro.html" style="background-image:url('Sekiro.png')" aria-label="Sekiro — Learn more">
+              <div class="overlay">
+                <h2>Sekiro: Shadows Die Twice</h2>
+                <p>Влезте в ролята на нинджа във феодална Япония. Овладейте клинка и преживейте кинематично приключение с мълниеносни боеви механики</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-row reverse">
+        <div class="box-container">
+          <div class="content-box box-4">
+            <a class="bg-link" href="Bloodborne.html" style="background-image:url('bloodborne.png')" aria-label="Bloodborne — Learn more">
+              <div class="overlay">
+                <h2>Bloodborne</h2>
+                <p>Спуснете се в готичния град Ярнам, където животни се крият в сенките. Подгответе се за интензивен бой и космически ужас като никога досега.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-row">
+        <div class="box-container">
+          <div class="content-box box-5">
+            <a class="bg-link" href="Dark_souls_2.html" style="background-image:url('Dark_Souls_2_logo.png')" aria-label="Dark Souls II — Learn more">
+              <div class="overlay">
+                <h2>Dark Souls 2</h2>
+                <p>Незабравимо пътешествие ви очаква в дъхозамиращ свят, където всеки тъмен ъгъл и неочаквана среща ще тества вашата решимост.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-row reverse">
+        <div class="box-container">
+          <div class="content-box box-6">
+            <a class="bg-link" href="Dark_souls_remastered.html" style="background-image:url('dark_souls_remastered.png')" aria-label="Dark Souls Remastered — Learn more">
+              <div class="overlay">
+                <h2>Dark Souls Remastered</h2>
+                <p>Отново се срещаме, избрани между мъртвите. Добре дошли сте обратно в Лордран.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

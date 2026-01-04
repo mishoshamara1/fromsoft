@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Контакт</title>
+  <link rel="stylesheet" href="mstyle.css">
+  <style>
+    body {
+      background-image: linear-gradient(rgba(0,0,0,0.36), rgba(0,0,0,0.36)), url('contact.png');
+      min-height: 100vh;
+      background-size:cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .contact-form {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(7, 10, 12, 0.45);
+      padding: 3.5rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      color: #eef;
+    }
+    .contact-form h1 {
+      font-size: 2.4rem;
+      margin: 0 0 0.6rem 0;
+      letter-spacing: 0.6px;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.95;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid rgba(156, 204, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s, background 0.3s;
+      box-sizing: border-box;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: rgba(156, 204, 255, 0.7);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(90deg, #9cf, #6cf);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(156, 204, 255, 0.4);
+    }
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 640px) {
+      .contact-form {
+        padding: 2rem 1.5rem;
+      }
+      .contact-form h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="home.html"><img src="page_1_thumb_large (1).png" alt="FromSoftware Logo" class="logo-img"></a>
+      <nav class="nav-buttons" aria-label="Main navigation">
+        <a href="home.html" class="nav-btn">Начало</a>
+        <a href="about.html" class="nav-btn">За нас</a>
+        <a href="contact.html" class="nav-btn">Контакт</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="contact-form">
+      <h1>Свържете се с нас</h1>
+      <form>
+        <div class="form-group">
+          <label for="name">Име</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Имейл</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Тема</label>
+          <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Съобщение</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Изпрати</button>
+      </form>
+    </div>
+  </main>
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-links-section">
+        <h3 class="footer-title">Навигация</h3>
+        <nav class="footer-nav">
+          <a href="home.html" class="footer-link">Начало</a>
+          <a href="about.html" class="footer-link">За нас</a>
+        </nav>
+      </div>
+      <div class="footer-links-section">
+        <h3 class="footer-title">Проекти</h3>
+        <nav class="footer-nav">
+          <a href="Elden_ring.html" class="footer-link">Elden Ring</a>
+          <a href="Dark_Souls_3.html" class="footer-link">Dark Souls 3</a>
+          <a href="Sekiro.html" class="footer-link">Sekiro</a>
+          <a href="BloodBorne.html" class="footer-link">Bloodborne</a>
+          <a href="Dark_souls_2.html" class="footer-link">Dark Souls 2</a>
+          <a href="Dark_souls_remastered.html" class="footer-link">Dark Souls Remastered</a>
+        </nav>
+      </div>
+      <div class="footer-socials-section">
+        <h3 class="footer-title">Социални Мрежи</h3>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <img src="instagram.png" alt="Instagram" class="social-icon">
+          </a>
+          <a href="#" class="social-link">
+            <img src="x.png" alt="Twitter" class="social-icon">
+          </a>
+          <a href="#" class="social-link">
+            <img src="tiktok.png" alt="TikTok" class="social-icon">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FromSoftware. Всички права запазени.</p>
+    </div>
+  </footer>
+</body>
+</html>

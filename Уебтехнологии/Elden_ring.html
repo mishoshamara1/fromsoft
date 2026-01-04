@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Elden Ring</title>
+  <link rel="stylesheet" href="mstyle.css">
+  <style>
+    body{
+        background-image: linear-gradient(rgba(0,0,0,0.36), rgba(0,0,0,0.36)), url('Elden_ring_click.png');
+        background-size:cover;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="home.html"><img src="page_1_thumb_large (1).png" alt="FromSoftware Logo" class="logo-img"></a>
+      <nav class="nav-buttons" aria-label="Main navigation">
+        <a href="home.html" class="nav-btn">Начало</a>
+        <a href="about.html" class="nav-btn">За нас</a>
+        <a href="contact.html" class="nav-btn">Контакт</a>
+      </nav>
+    </div>
+  </header>
+  <main style="padding-top:72px;">
+    <section id="services">
+      <!-- Large transparent info box: change divider color by setting the --divider-color variable on the .big-box element -->
+      <div class="big-box" style="--divider-color:rgb(216, 212, 0)">
+        <h1 class="big-box-title">Elden Ring — Пътешествието на Изпепеления</h1>
+        <p class="big-box-text">Огромен отворен свят, дълбока легенда и брутално награждаващ бой ви очаква. Изследвайте, адаптирайте се и надвийте предизвикателствата!</p>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="big-box-text">Събирайте съюзници, разкривайте тайни и правете избори, които оформят вашия път през разрушен свят!</p>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="big-box-text">Съвети: Използвайте отварите за регенерация мъдро; Учете се на враговите движения и преодолеете предизвикателството.</p>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="big-box-text">Регионите варират от мъгливи равнини до заточени вунища — всеки ъгъл крие история, колкото и да е мрачна!</p>
+        <p class="big-box-text">Различни подходи: експериментирайте с магии, оръжия със светкавици, огън, лед или бързо-удрящи саби.</p>
+        <p class="big-box-text">Помнете: изследването награждава търпението. Подходете към нови зони с любопитство и внимание.</p>
+        <div class="divider" aria-hidden="true"></div>
+
+        <h2 class="section-title">Оръжия</h2>
+        <p class="big-box-text">Оръжията в света варират от бързи, прецизни остриета до бавни, огромни сечива. Типични категории включват: леки остриета и катани за ловкост; прави мечове и копия, повторяеми удари; огромни оръжия и големи брадви; лъкове и хвърлящи оръжия; и инструменти за мощни магии. Всяко оръжие има уникални движения, мащабиране с атрибути (сила, ловкост, интелигентност, вяра) и може да се персонализира с надстройки, инфузии и специални умения.</p>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <h2 class="section-title">Среда</h2>
+        <p class="big-box-text">Светът е построен от разнообразни региони и многослойни зони — от открити равнини и хълмисти хълмове до плътни, опасни развалини и лабиринтни подземия. Средите са проектирани да наградят изследването: скрити пътища, вертикално преминаване и тайни в живописните гледки. Очаквайте околна опасност, динамично време и сблъсъци, които могат да се преодолеят по множество начини. Крепостите и наследствените подземия са отговорни за концентрирани предизвикателства и незабравими сблъсъци с началници, които тестват навигацията по карта, подготовка и бойно майсторство.</p>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <h2 class="section-title">Цел на играта</h2>
+        <p class="big-box-text">В своята основа играта моли играчите да пътешествуват по царствата, растат в сила и разрешават централния конфликт, който оформя света. Напредъкът е свързан с изследване, придобиване на по-мощно оборудване, учене на механика и надвивање на главните началници. По пътя вие срещате НПС-та, чиито избори и съдби оформят наличните завършеци на играта. Най-общата цел е да възстановите баланса, преследвайки основните сюжетни нишки и противостоейки на климактеричните предизвикателства на играта — став определящата сила, която определя следващата епоха на света.</p>
+      </div>
+      <style>
+        .big-box{
+          max-width:1100px;
+          min-height: calc(100vh - 120px);
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          gap:0.75rem;
+          margin: 2rem auto;
+          padding: 3.25rem 2.5rem;
+          background: rgba(7,10,12,0.45);
+          color: #eef;
+          border-radius: 16px;
+          box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+          backdrop-filter: blur(8px);
+        }
+        .big-box-title{ font-size:2.6rem; margin:0 0 0.6rem 0; letter-spacing:0.6px }
+        .big-box-text{ font-size:1.15rem; line-height:1.7; margin:0; opacity:0.98 }
+        .divider{ height:2px; background: var(--divider-color,rgb(216, 212, 0)); margin:0.9rem 0; border-radius:2px }
+        @media (max-width:1000px){ .big-box{ padding:2rem; min-height: 60vh } .big-box-title{ font-size:1.8rem } .big-box-text{ font-size:1rem } }
+      </style>
+    </section>
+  </main>
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-links-section">
+        <h3 class="footer-title">Навигация</h3>
+        <nav class="footer-nav">
+          <a href="home.html" class="footer-link">Начало</a>
+          <a href="about.html" class="footer-link">За нас</a>
+          <a href="contact.html" class="footer-link">Контакт</a>
+        </nav>
+      </div>
+      <div class="footer-links-section">
+        <h3 class="footer-title">Проекти</h3>
+        <nav class="footer-nav">
+          <a href="Dark_Souls_3.html" class="footer-link">Dark Souls 3</a>
+          <a href="Sekiro.html" class="footer-link">Sekiro</a>
+          <a href="BloodBorne.html" class="footer-link">Bloodborne</a>
+          <a href="Dark_souls_2.html" class="footer-link">Dark Souls 2</a>
+          <a href="Dark_souls_remastered.html" class="footer-link">Dark Souls Remastered</a>
+        </nav>
+      </div>
+      <div class="footer-socials-section">
+        <h3 class="footer-title">Социални Мрежи</h3>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <img src="instagram.png" alt="Instagram" class="social-icon">
+          </a>
+          <a href="#" class="social-link">
+            <img src="x.png" alt="Twitter" class="social-icon">
+          </a>
+          <a href="#" class="social-link">
+            <img src="tiktok.png" alt="TikTok" class="social-icon">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FromSoftware. Всички права запазени.</p>
+    </div>
+  </footer>
+</body>
+</html>
